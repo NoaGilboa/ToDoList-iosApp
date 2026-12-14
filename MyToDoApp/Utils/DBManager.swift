@@ -18,14 +18,14 @@ class DBManager {
                 completion(.failure(error))
             } else if let authResult = authResult {
                 print("User created successfully with userID: \(authResult.user.uid)")
-                let user = User(name: name, userID: authResult.user.uid, userEmail: email, password: password, profileImageUrl: "")
+                let user = User(name: name, userID: authResult.user.uid, userEmail: email, profileImageUrl: "")
                 completion(.success(user))
             }
         }
     }
     
     func loginUser(email: String, password: String, completion: @escaping (Result<User, Error>) -> Void) {
-            print("Attempting to login with email: \(email) , password: \(password)")
+            print("Attempting to login with email: \(email)")
             Auth.auth().signIn(withEmail: email, password: password) { authResult, error in
                 if let error = error {
                     print("Error logging in: \(error.localizedDescription)")
@@ -54,7 +54,6 @@ class DBManager {
         let userDict: [String: Any] = [
             "name": user.name,
             "email": user.userEmail,
-            "password": user.password,
             "profileImageUrl": profileImageUrl.absoluteString
         ]
         db.child("users").child(user.userID).setValue(userDict) { error, _ in
@@ -76,7 +75,6 @@ class DBManager {
                     name: value["name"] as? String ?? "",
                     userID: userID,
                     userEmail: value["email"] as? String ?? "",
-                    password: value["password"] as? String ?? "",
                     profileImageUrl: value["profileImageUrl"] as? String ?? "",
                     tasks: [] // Tasks will be fetched separately
                 )

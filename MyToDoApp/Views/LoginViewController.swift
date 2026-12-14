@@ -28,7 +28,7 @@ class LoginViewController: UIViewController, UITextFieldDelegate {
             self.showToast(message: "One or more text fields are empty")
             return
         }
-            print("Attempting to login with email: \(email) , password: \(password)")
+            print("Attempting to login with email: \(email)")
             DBManager.shared.loginUser(email: email, password: password) { result in
                 switch result {
                 case .success(let user):
